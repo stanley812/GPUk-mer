@@ -1,0 +1,1 @@
+PASS: 8 fixed-baseline full-count/histogram checks; CPU only; CUDA NOT executed

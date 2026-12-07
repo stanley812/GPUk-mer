@@ -1,0 +1,1 @@
+PASS: CPU 13 configs (3 methods x 4 thread counts + baseline); GPU 8 configs (7 counting methods without CPU/GPU overlap + baseline); hybrid 8 configs (fixed direct counting; controlled overlap/readers/streams/buffers + baseline).

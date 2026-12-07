@@ -1,0 +1,1 @@
+PASS: 293 independent full key-count / histogram / totals and error checks; CPU only; CUDA execution NOT tested

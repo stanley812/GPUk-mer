@@ -1,0 +1,46 @@
+{
+  "args": {
+    "input": "../kmer_optimized/data/repetitive_450k_1000bp.txt",
+    "out": "results/suite_20261207_170806/cpu",
+    "k": 31,
+    "bits": 24,
+    "group": "cpu",
+    "cpu_threads": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "local_keys": 65536,
+    "streams": 1,
+    "buffers": 2,
+    "batch_bytes": 4194304,
+    "batch_reads": 65536,
+    "repeats": 5,
+    "print_commands": false
+  },
+  "baseline": "fixed_original_cpu",
+  "control": "atomic_t1",
+  "hostname": "cmpt097.hpc.cc.cs.nctu.edu.tw",
+  "platform": "Linux-6.1.0-54-amd64-x86_64-with-glibc2.36",
+  "input_sha256": "6771078b8c138f396e2bfb03e6b735e1ad96318c05b637a302d24d9d2a81cc53",
+  "counts_sha256": "d260624562b7058c119ce07dde6e711f181cfef16ea78fcd80f78054d07926ba",
+  "timing": "fresh-process wall including setup, input, strategy, summary and cleanup; warm page cache; randomized 5+ repeats; correctness dumps outside timing",
+  "group_notes": "three CPU counting algorithms; local extra memory/merges counted; shards can fill before total capacity",
+  "g++ --version": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "nvcc --version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jan_15_19:20:09_PST_2025\nCuda compilation tools, release 12.8, V12.8.61\nBuild cuda_12.8.r12.8/compiler.35404655_0\n",
+  "nvidia-smi": "Mon Dec  7 17:32:58 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 570.86.10              Driver Version: 570.86.10      CUDA Version: 12.8     |\n|-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce GTX 1060 6GB    On  |   00000000:01:00.0 Off |                  N/A |\n|  0%   36C    P8              7W /  120W |       3MiB /   6144MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n                                                                                         \n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+  "source_sha256": {
+    "src/common.hpp": "527e19922627ef4f35563f9219452ccd052b42d9cad9ae6a2357d0e45b6f1fff",
+    "src/cpu_parallel.cpp": "b2a2a2c0aafa5b129b57023ed48a4144fa65d90c7fba85e323d7ad9b15ace37a",
+    "src/counting/common.hpp": "dbbfeb1e86a91f6623cef27c1d8f37066c42fdfe0b206adadb1741444cff24a6",
+    "src/counting/sort_kernels.cuh": "38c6e1b4b9555a0aaaea96fd91f3ea3cb20a7d30fd007a4d650e835c1d5c2d18",
+    "src/counting/gpu_sort.cu": "0cfdc4639059c8e348e0d98a2d5c58ed49d0cab17273aba2231389b56029e75b",
+    "src/counting/algorithms_v2.hpp": "d5a19c4c159443a6f0ed4abe2d215839aafb39a95e8ce1519e206934b87049c9",
+    "src/counting/kernels_v2.cuh": "b4ab51b5d39889aa65e4fb25416c8ca84fc8a948043e9c844c098bb4a7fc60d0",
+    "src/counting/options_sort.hpp": "4dbf700ef454ad2b49c4a54e474a8b41b47c5dcd40cd4fdb8e93672101884365",
+    "baseline_fixed/kc-c1-fast.c": "2bef211657836ad69fb1e55380abae621184114e68b10bce358f45f9afe215b0",
+    "baseline_fixed/cuda-fast.cu": "a11b51e536a1168b2d23bae50daa65ddd40f1b4175281a56de9a9f5189a1e722",
+    "baseline_fixed/COMMIT.txt": "16977d668a6a2a42837158e2b1bf8908b92364939563bafda73d2b5614968b5b"
+  }
+}
